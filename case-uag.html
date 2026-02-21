@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U by UAG — Strong is Beautiful — Laura Myers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#070708;--text:#F0EAD2;--accent:#CF5C36;--muted:#8A7F6E;
+      --subtle:rgba(240,234,210,0.08);
+      --font-d:'Cormorant Garamond',Georgia,serif;
+      --font-b:'Syne','Helvetica Neue',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:0.025;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:220px}
+
+    .cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
+    .cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(240,234,210,.35);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .4s cubic-bezier(.23,1,.32,1),height .4s,border-color .3s}
+    .cursor.hv{width:5px;height:5px}.cursor-ring.hv{width:56px;height:56px;border-color:var(--accent)}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:26px 52px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border .4s}
+    .nav-logo{font-family:var(--font-b);font-weight:800;font-size:15px;letter-spacing:.25em;color:var(--text);text-decoration:none}
+    .nav-back{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s}
+    .nav-back::before{content:'←';font-size:14px}.nav-back:hover{color:var(--text)}
+
+    /* ── HERO ── */
+    .hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-image:url('u-alaina-lifestyle.webp');background-size:cover;background-position:center 25%}
+    .hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,8,1) 0%,rgba(7,7,8,.6) 40%,rgba(7,7,8,.15) 80%)}
+    .hero-body{position:absolute;bottom:0;left:0;right:0;padding:0 56px 68px;z-index:2}
+    .h-badge{display:inline-block;background:var(--accent);color:#fff;font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:8px 18px;margin-bottom:22px}
+    .h-cat{font-size:10px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:rgba(240,234,210,.5);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+    .h-cat::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .h-title{font-family:var(--font-d);font-weight:300;font-size:clamp(64px,11vw,152px);line-height:.88;color:#fff;margin-bottom:10px}
+    .h-title em{font-style:italic}
+    .h-tagline{font-family:var(--font-b);font-weight:800;font-size:clamp(10px,1.3vw,15px);letter-spacing:.65em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:32px}
+    .h-meta{display:flex;gap:48px;flex-wrap:wrap}
+    .h-meta-item .lbl{font-size:8px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:rgba(240,234,210,.38);margin-bottom:5px}
+    .h-meta-item .val{font-size:13px;font-weight:500;color:var(--text)}
+
+    /* ── LAYOUT ── */
+    .wrap{max-width:1300px;margin:0 auto;padding:0 56px}
+    .s{padding:96px 0;border-top:1px solid var(--subtle)}
+    .two{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+    .two-even{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+    .label{font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .label::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .h2{font-family:var(--font-d);font-weight:300;font-size:clamp(42px,5.5vw,76px);line-height:.93;color:var(--text)}
+    .h2 em{font-style:italic;color:var(--accent)}
+    .p{font-size:15.5px;line-height:1.92;color:rgba(240,234,210,.62);margin-bottom:20px}
+    .p strong{color:var(--text)}.p:last-child{margin-bottom:0}
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .tag{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(240,234,210,.14);padding:8px 18px}
+
+    /* ── IMAGES ── */
+    .frame{overflow:hidden;background:#0d0d0f;display:block}
+    .frame img{width:100%;display:block;transition:transform 1.1s cubic-bezier(.23,1,.32,1)}
+    .frame:hover img{transform:scale(1.035)}
+    .cap{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:13px;text-align:center;line-height:1.6}
+
+    /* ── STRONG DISPLAY ── */
+    .strong-wrap{padding:48px 56px;border-top:1px solid var(--subtle);border-bottom:1px solid var(--subtle);overflow:hidden}
+    .strong-row{display:flex;justify-content:space-between;align-items:center;gap:0}
+    .strong-let{font-family:var(--font-b);font-weight:800;font-size:clamp(52px,11vw,160px);color:transparent;-webkit-text-stroke:1px rgba(240,234,210,.18);line-height:1;cursor:default;transition:color .25s,-webkit-text-stroke .25s,transform .25s}
+    .strong-let:hover{color:rgba(240,234,210,.88);-webkit-text-stroke:1px transparent;transform:translateY(-4px)}
+    .strong-sub{text-align:center;padding-top:12px;font-size:10px;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:var(--muted)}
+    .strong-sub span{color:rgba(240,234,210,.55)}
+
+    /* ── CONCEPT SPLIT ── */
+    .concept-card{background:#111113;border:1px solid var(--subtle);padding:52px;position:relative;overflow:hidden}
+    .concept-card::before{content:'"';position:absolute;top:-28px;left:24px;font-family:var(--font-d);font-size:200px;font-weight:600;color:rgba(207,92,54,.07);line-height:1;pointer-events:none}
+    .concept-q{font-family:var(--font-d);font-size:clamp(22px,2.8vw,36px);font-weight:300;font-style:italic;line-height:1.38;color:var(--text);position:relative;z-index:1}
+    .concept-attr{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:20px;position:relative;z-index:1}
+
+    /* ── PROCESS DIPTYCH ── */
+    .diptych{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+    .diptych .frame{height:520px}
+    .diptych .frame img{height:100%;object-fit:cover;object-position:center 20%}
+    .diptych .frame:last-child img{object-position:center 35%}
+
+    /* ── FULL-WIDTH IMAGE BAND ── */
+    .full{margin:0 -56px}
+    .full img{width:100%;display:block}
+    .full-frame{overflow:hidden;margin:0 -56px}
+    .full-frame img{width:100%;display:block;transition:transform 1.2s cubic-bezier(.23,1,.32,1)}
+    .full-frame:hover img{transform:scale(1.02)}
+
+    /* ── DEVICES ── */
+    .devices-card{background:#0a0a0d;border:1px solid var(--subtle);overflow:hidden;position:relative}
+    .devices-card img{width:100%;display:block}
+    .devices-caption{padding:20px 28px;background:linear-gradient(to top,rgba(7,7,8,.95),transparent)}
+
+    /* ── AMBASSADOR CARDS ── */
+    .amb-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -56px}
+    .amb{position:relative;height:520px;overflow:hidden}
+    .amb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 1.1s cubic-bezier(.23,1,.32,1);filter:grayscale(10%)}
+    .amb:hover img{transform:scale(1.04);filter:grayscale(0%)}
+    .amb-info{position:absolute;bottom:0;left:0;right:0;padding:28px 32px;background:linear-gradient(to top,rgba(7,7,8,.95) 0%,rgba(7,7,8,.5) 55%,transparent 100%)}
+    .amb-disc{font-size:9px;font-weight:700;letter-spacing:.36em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+    .amb-name{font-family:var(--font-d);font-size:clamp(26px,3vw,40px);font-weight:400;color:#fff;line-height:1.05;margin-bottom:5px}
+    .amb-bio{font-size:11.5px;line-height:1.65;color:rgba(240,234,210,.52);max-width:340px}
+    .amb-sig{font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(240,234,210,.3);margin-top:9px}
+    .amb-sig em{font-style:normal;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+
+    /* ── SPREAD IMAGES ── */
+    .spread{margin:4px -56px 0}
+    .spread img{width:100%;display:block}
+
+    /* ── PRODUCT BAND ── */
+    .product-band{margin:0 -56px;position:relative}
+    .product-band img{width:100%;display:block}
+
+    /* ── CALLOUT ── */
+    .callout{border-left:3px solid var(--accent);padding:32px 36px;margin:52px 0}
+    .callout-q{font-family:var(--font-d);font-size:clamp(22px,2.8vw,38px);font-weight:300;font-style:italic;line-height:1.35;color:var(--text)}
+    .callout-a{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+
+    /* ── IMPACT ── */
+    .impact{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--subtle);margin-top:52px}
+    .impact-c{padding:44px 28px;border-right:1px solid var(--subtle);text-align:center}
+    .impact-c:last-child{border-right:none}
+    .impact-n{font-family:var(--font-d);font-size:clamp(34px,4.5vw,60px);font-weight:300;line-height:1;color:var(--text);margin-bottom:10px}
+    .impact-l{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.55}
+
+    .retail{display:flex;justify-content:center;gap:56px;align-items:center;flex-wrap:wrap;padding:36px 0;border-top:1px solid var(--subtle);border-bottom:1px solid var(--subtle);margin-top:28px}
+    .retail span{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(240,234,210,.28);transition:color .3s;cursor:default}
+    .retail span:hover{color:rgba(240,234,210,.8)}
+
+    /* ── NEXT ── */
+    .next{padding:80px 56px;border-top:1px solid var(--subtle);display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+    .next-lbl{font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .next-t{font-family:var(--font-d);font-size:clamp(36px,4vw,56px);font-weight:300;color:var(--text)}
+    .next-btn{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text);text-decoration:none;border:1px solid rgba(240,234,210,.25);padding:18px 40px;white-space:nowrap;position:relative;overflow:hidden;transition:color .4s,border-color .4s}
+    .next-btn::before{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .5s cubic-bezier(.23,1,.32,1);z-index:0}
+    .next-btn:hover{color:#fff;border-color:var(--accent)}.next-btn:hover::before{transform:translateX(0)}
+    .next-btn span{position:relative;z-index:1}
+
+    .rv{opacity:0;transform:translateY(40px)}
+
+    @media(max-width:900px){
+      nav{padding:20px 24px}
+      .hero-body{padding:0 24px 52px}
+      .wrap{padding:0 24px}
+      .full,.full-frame,.amb-grid,.spread,.product-band{margin-left:-24px;margin-right:-24px}
+      .two,.two-even,.diptych,.amb-grid,.three{grid-template-columns:1fr}
+      .diptych .frame,.amb{height:280px}
+      .impact{grid-template-columns:1fr 1fr}
+      .impact-c{border-bottom:1px solid var(--subtle)}
+      .impact-c:nth-child(2n){border-right:none}
+      .strong-let{font-size:clamp(36px,10vw,80px)}
+      .next{padding:60px 24px;flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body class="no-gsap">
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav id="nav">
+  <a href="laura-myers-portfolio.html" class="nav-logo">LM</a>
+  <a href="laura-myers-portfolio.html#work" class="nav-back">All Work</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-body">
+    <div class="h-badge">Lead Designer — Brand Originator</div>
+    <div class="h-cat">Sub-Brand Conception · Global Campaign · Launch Zine · Product Direction</div>
+    <h1 class="h-title">[U] by <em>UAG</em></h1>
+    <div class="h-tagline">Strong &nbsp;&nbsp;is &nbsp;&nbsp;Beautiful</div>
+    <div class="h-meta">
+      <div class="h-meta-item"><div class="lbl">Client</div><div class="val">Urban Armor Gear</div></div>
+      <div class="h-meta-item"><div class="lbl">My Role</div><div class="val">Lead Designer — Concept to Launch</div></div>
+      <div class="h-meta-item"><div class="lbl">Retail</div><div class="val">Best Buy · Amazon · Target · Walmart</div></div>
+      <div class="h-meta-item"><div class="lbl">Scope</div><div class="val">Identity · Campaign · Zine · Digital · Product</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STRONG TYPOGRAPHIC DISPLAY ══ -->
+<div class="strong-wrap">
+  <div class="strong-row">
+    <div class="strong-let">S</div>
+    <div class="strong-let">T</div>
+    <div class="strong-let">R</div>
+    <div class="strong-let">O</div>
+    <div class="strong-let">N</div>
+    <div class="strong-let">G</div>
+  </div>
+  <div class="strong-sub">The Campaign Line I Conceived &nbsp;·&nbsp; <span>strong is BEAUTIFUL</span></div>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ OVERVIEW ══ -->
+  <section class="s">
+    <div class="two">
+      <div class="rv">
+        <div class="label">The Project</div>
+        <h2 class="h2">A brand<br>born from<br><em>zero.</em></h2>
+      </div>
+      <div>
+        <p class="p rv">Urban Armor Gear — a global leader in rugged device protection, military-certified cases sold worldwide — identified a significant untapped market: women who wanted premium protection without compromising their identity or aesthetic. The answer wasn't a pink colorway. It required an entirely new brand with its own reason to exist.</p>
+        <p class="p rv">As <strong>Lead Designer</strong>, I originated the concept and led every dimension of design from first sketch through global launch — naming, visual identity, campaign concepting, ambassador curation, editorial direction, product photography direction, and the brand's signature launch zine. The result: <strong>[U] by UAG</strong>, anchored in the campaign line "Strong is Beautiful." Now sold at major retailers across the US and internationally.</p>
+        <div class="tags rv">
+          <span class="tag">Sub-Brand Origination</span>
+          <span class="tag">Campaign Concepting</span>
+          <span class="tag">Visual Identity Lead</span>
+          <span class="tag">Launch Zine Direction</span>
+          <span class="tag">Ambassador Art Direction</span>
+          <span class="tag">Product Photography Direction</span>
+          <span class="tag">Naming + Tagline</span>
+          <span class="tag">Digital + Social Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THE CONCEPT ══ -->
+  <section class="s">
+    <div class="label rv">01 — The Concept</div>
+    <h2 class="h2 rv" style="margin-bottom:52px">Three words that<br>unlocked everything.</h2>
+    <div class="two-even" style="gap:52px;align-items:start">
+      <div>
+        <p class="p rv"><strong>"Strong is Beautiful"</strong> — the campaign line I wrote became the entire strategic and creative foundation of the brand. Not "pretty protection." Not "cases for women." A declaration that strength and beauty aren't opposites. That they are the same thing.</p>
+        <p class="p rv">This idea shaped every downstream decision: who the ambassadors were, how photography was directed, what the typography said, how the products were named and described, what the zine contained. It gave the brand a <em>reason</em> to exist beyond the product — and that's what separates a brand from a product line.</p>
+      </div>
+      <div class="concept-card rv">
+        <p class="concept-q">"Beauty can be really multifaceted in ways that we see design and ways that we see in people."</p>
+        <div class="concept-attr">Alaina Appelbaum — Industrial Designer · [U] Brand Ambassador</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROCESS ══ -->
+  <section class="s">
+    <div class="label rv">02 — Design Process</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">The wall before<br>the launch.</h2>
+    <p class="p rv" style="max-width:680px;margin-bottom:44px">The [U] brand was invented in sessions like this — sketch explorations pinned alongside image references, pattern explorations labeled "Ribbon Flow," "Dots as Micro Texture," "Small Pattern Fade," "Pattern Flow." The moodboard became the map that every creative decision traced back to. Alaina Appelbaum — industrial designer, UAG team member, and first [U] ambassador — was embedded in this process from the start.</p>
+  </section>
+</div>
+
+<!-- PROCESS DIPTYCH — full bleed pair -->
+<div style="padding:0 56px">
+  <div class="diptych rv">
+    <div class="frame"><img src="u-zine-5.webp" alt="Alaina Appelbaum sketching at desk — design process"></div>
+    <div class="frame"><img src="u-alaina-lifestyle.webp" alt="Strong is Beautiful — Alaina at the design moodboard" style="object-position:center 30%"></div>
+  </div>
+  <p class="cap">Alaina Appelbaum (Industrial Designer, UAG) — sketching and building the [U] design moodboard. Her design process became part of the brand story itself.</p>
+</div>
+
+<!-- MOODBOARD — full width -->
+<div style="padding:4px 56px 0">
+  <div class="frame rv">
+    <img src="u-zine-6.webp" alt="[U] by UAG full design moodboard — sketches, patterns, references">
+  </div>
+  <p class="cap">The [U] design moodboard in full — product sketches, pattern explorations (Ribbon Flow · Dots as Micro Texture · Small Pattern Fade · Pattern Flow · Wave + Flow), and image direction. This is where the brand visual language was invented.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ VISUAL IDENTITY ══ -->
+  <section class="s">
+    <div class="label rv">03 — Visual Identity System</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">A dot. A cross.<br>A whole world.</h2>
+    <p class="p rv" style="max-width:680px;margin-bottom:48px">The [U] visual system is built from two core elements: the <strong>inverted UAG logomark</strong> — claiming its own identity while declaring its lineage — and the <strong>plus / cross dot-matrix pattern</strong> that recurs across every surface, every ambassador spread, every product page. The same micro-texture that appears on the physical cases becomes the graphic texture of the brand. Precision and lightness. Together.</p>
+    <p class="p rv" style="max-width:680px;margin-bottom:48px">The wide-tracked <strong>S · T · R · O · N · G</strong> letterform system I developed is the campaign's most recognizable visual signature — running horizontally across landscape photography, vertically down mobile screens, always with each letter given its own space. Separated, each individual stands alone. Together they form the word that defines the brand.</p>
+  </section>
+
+</div>
+
+<!-- DEVICES MOCKUP — full bleed -->
+<div style="padding:0 56px;border-top:1px solid var(--subtle)">
+  <div style="padding-top:52px;margin-bottom:14px">
+    <div class="label rv" style="margin-bottom:0">Multi-device digital launch</div>
+  </div>
+  <div class="devices-card rv">
+    <img src="u-logo-devices.webp" alt="[U] by UAG multi-device digital presence — Sasha DiGiulian — iPad, MacBook, iPhone mockup">
+  </div>
+  <p class="cap">Multi-device digital launch presence — Red Bull athlete and world-class climber Sasha DiGiulian. The STRONG typography system adapts to every screen: letters run vertically down the mobile case image, horizontally across the desktop hero, reading left-to-right on the laptop and portrait on the phone — one visual idea, every surface.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ AMBASSADORS ══ -->
+  <section class="s">
+    <div class="label rv">04 — "Strong is Beautiful" Ambassador Program</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">Not models.<br><em>Women who go further.</em></h2>
+    <p class="p rv" style="max-width:680px;margin-bottom:0">The ambassador program was central to my concept from day one. [U] wouldn't use conventional talent — it would find women who embodied strength in their specific discipline, let their story become the brand story, and pair each ambassador with a product that shared her visual world. Every spread in the launch zine is a distinct creative chapter.</p>
+  </section>
+
+</div>
+
+<!-- ALLIE D'ANDREA — hero spread -->
+<div style="padding:0 56px;border-top:1px solid var(--subtle);padding-top:52px">
+  <div class="label rv">Allie D'Andrea &nbsp;·&nbsp; Outdoorswoman · Conservationist</div>
+  <div class="full-frame rv" style="margin-top:20px">
+    <img src="u-zine-8.webp" alt="Allie D'Andrea — STRONG is Beautiful ambassador spread — fly fishing Alaska">
+  </div>
+  <div class="spread rv">
+    <img src="u-zine-9.webp" alt="Allie D'Andrea lifestyle spread — kayaking, fly fishing, hands holding trout">
+  </div>
+  <p class="cap">Allie D'Andrea — Outdoorswoman, conservationist, content creator. Fly fishing in Alaska. Kayaking at dawn. The STRONG letterforms and plus-pattern overlay system I designed appear across her full spread, placing brand language directly in her world without interrupting it.</p>
+</div>
+
+<!-- DASHA NOSOVA — hero spread -->
+<div style="padding:40px 56px 0;border:none">
+  <div class="label rv">Dasha Nosova &nbsp;·&nbsp; Photographer · Snowboarder · Globetrotter</div>
+  <div class="full-frame rv" style="margin-top:20px">
+    <img src="u-zine-17.webp" alt="Dasha Nosova — STRONG is Beautiful ambassador spread — snowboarding New Zealand">
+  </div>
+  <div class="spread rv">
+    <img src="u-zine-18.webp" alt="Dasha Nosova lifestyle spread — mountains, snowboarding, photography">
+  </div>
+  <p class="cap">Dasha Nosova — Photographer and snowboarder from Moscow. Her spread features Jamie Anderson snowboarding New Zealand, photographed by Dasha herself. Her dual identity as athlete and artist made her the ideal [U] subject — strength expressed through both the body and the eye.</p>
+</div>
+
+<!-- KAILIN CURRAN -->
+<div style="padding:40px 56px 0;border:none">
+  <div class="label rv">Kailin Curran &nbsp;·&nbsp; Professional MMA · UFC Fighter</div>
+  <div class="full-frame rv" style="margin-top:20px">
+    <img src="u-zine-24.webp" alt="Kailin Curran — STRONG is Beautiful ambassador spread — boxing gloves, UFC fighter">
+  </div>
+</div>
+
+<!-- KAILIN + AIRPODS PRODUCT SPREAD -->
+<div style="padding:4px 56px 0">
+  <div class="full-frame rv">
+    <img src="u-zine-25.webp" alt="Kailin Curran x AirPods product spread — Dusty Rose, Black, Gray, Aubergine">
+  </div>
+  <p class="cap">Kailin Curran — Hawaii's first lady of the UFC. Her spread is the brand's most visceral expression of the concept: femininity and raw power, inseparable. Paired with the AirPods product page in Dusty Rose — a colorway chosen to echo the visual palette of her world.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ PRODUCTS ══ -->
+  <section class="s">
+    <div class="label rv">05 — Product Line Direction</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">Named like<br>the world they<br>live in.</h2>
+    <p class="p rv" style="max-width:680px;margin-bottom:0">The [U] product line — LUCENT, MOUVE, and others — was designed to feel like fashion, not consumer tech. I directed the product photography: each case was placed against a background that mirrored its ambassador's world. LUCENT on cloud-and-ice for the climber. MOUVE on sculpted sand for the snowboarder. Every colorway (Dusty Rose, Aubergine, Soft Blue, Orange, Ash, Ice) chosen to feel like a surface that absorbs and reflects light the way its wearer does.</p>
+  </section>
+
+</div>
+
+<!-- LUCENT -->
+<div style="padding:0 56px;border-top:1px solid var(--subtle)">
+  <div style="padding-top:32px;margin-bottom:12px;display:flex;align-items:baseline;gap:20px">
+    <div class="label rv" style="margin-bottom:0">LUCENT</div>
+    <span style="font-size:11px;color:var(--muted);letter-spacing:.12em">Featherlight · Microdot · Ice // Orange // Dusty Rose // Ash</span>
+  </div>
+  <div class="full-frame rv">
+    <img src="u-zine-7.webp" alt="[U] LUCENT case — Ice, Orange, Dusty Rose, Ash colorways against cloud backdrop">
+  </div>
+  <p class="cap">LUCENT — Featherlight, impact-resistant, translucent with a progressive microdot pattern. "Modern, sophisticated protection at your fingertips." &nbsp;·&nbsp; strong is BEAUTIFUL.</p>
+</div>
+
+<!-- MOUVE -->
+<div style="padding:12px 56px 0">
+  <div style="padding-top:20px;margin-bottom:12px;display:flex;align-items:baseline;gap:20px">
+    <div class="label rv" style="margin-bottom:0">MOUVE</div>
+    <span style="font-size:11px;color:var(--muted);letter-spacing:.12em">Matte frosted · Minimalist · Soft Blue // Aubergine // Ash // Ice</span>
+  </div>
+  <div class="full-frame rv">
+    <img src="u-zine-19.webp" alt="[U] MOUVE case — Soft Blue, Aubergine, Ash, Ice against sculpted stone backdrop">
+  </div>
+  <p class="cap">MOUVE — Sleek, matte frosted, minimalist. "The synergy between body and movement." Background: glacially-sculpted stone — chosen to mirror Dasha Nosova's world of mountain terrain and compression.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ THE ZINE ══ -->
+  <section class="s">
+    <div class="label rv">06 — The Launch Zine</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">A brand you<br>could hold.</h2>
+    <div class="two" style="margin-top:0">
+      <div class="rv">
+        <p class="p">The [U] launch zine was a limited-edition editorial publication — physical and digital — that introduced the brand, its ambassadors, its products, and its world in a single cohesive artifact.</p>
+        <p class="p" style="margin-top:20px">Each spread was designed as magazine-quality editorial layout: full-bleed photography, the STRONG typographic treatment, plus-pattern overlays, ambassador profiles in editorial voice, and product pages that read like fashion editorial rather than tech spec sheets.</p>
+      </div>
+      <div class="rv">
+        <div class="callout" style="margin:0">
+          <p class="callout-q">It's rare for a consumer tech brand launch to include a zine. That was the point. [U] didn't want to act like a tech brand.</p>
+          <div class="callout-a">Laura Myers — Lead Designer, [U] by UAG</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ IMPACT ══ -->
+  <section class="s">
+    <div class="label rv">Impact</div>
+    <h2 class="h2 rv" style="margin-bottom:14px">A brand that shipped.<br>And stayed.</h2>
+    <p class="p rv" style="max-width:680px">[U] by UAG launched as a live consumer brand and is sold at major global retailers. The concept, visual identity, campaign language, ambassador strategy, and design system I originated is the one that went to market.</p>
+
+    <div class="impact rv">
+      <div class="impact-c">
+        <div class="impact-n">0 → 1</div>
+        <div class="impact-l">Built from concept<br>to global retail shelf</div>
+      </div>
+      <div class="impact-c">
+        <div class="impact-n">4+</div>
+        <div class="impact-l">Ambassador disciplines: climb · snowboard · fish · fight</div>
+      </div>
+      <div class="impact-c">
+        <div class="impact-n">Live</div>
+        <div class="impact-l">Brand active and growing internationally</div>
+      </div>
+      <div class="impact-c">
+        <div class="impact-n" style="font-size:clamp(13px,1.6vw,20px);line-height:1.4;padding:8px 0">Strong<br>is<br>Beautiful</div>
+        <div class="impact-l">The campaign line<br>I wrote</div>
+      </div>
+    </div>
+
+    <div class="retail rv">
+      <span>Amazon</span>
+      <span>Best Buy</span>
+      <span>Target</span>
+      <span>Walmart</span>
+      <span>UAG.com</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ NEXT ══ -->
+<div class="next">
+  <div>
+    <div class="next-lbl">Next Project</div>
+    <div class="next-t">BGE Smart<br>Energy</div>
+  </div>
+  <a href="case-bge.html" class="next-btn"><span>View Case Study →</span></a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  if(typeof gsap!=="undefined"){document.body.classList.remove("no-gsap");gsap.registerPlugin(ScrollTrigger);
+
+  // Cursor
+  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(cur,{x:mx,y:my,duration:.08,ease:'none'})});
+  (function tick(){rx+=(mx-rx)*.09;ry+=(my-ry)*.09;gsap.set(ring,{x:rx,y:ry});requestAnimationFrame(tick)})();
+  document.querySelectorAll('a,.frame,.full-frame,.amb,.strong-let,.impact-c').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.classList.add('hv');ring.classList.add('hv')});
+    el.addEventListener('mouseleave',()=>{cur.classList.remove('hv');ring.classList.remove('hv')});
+  });
+
+  // Hero entrance
+  gsap.timeline({delay:.1})
+    .from('#heroBg',{scale:1.07,duration:2,ease:'power3.out'})
+    .from('.h-badge',{opacity:0,y:14,duration:.6,ease:'power3.out'},'-=1')
+    .from('.h-cat',{opacity:0,y:10,duration:.5},'-=.5')
+    .from('.h-title',{opacity:0,y:28,duration:.9,ease:'power3.out'},'-=.5')
+    .from('.h-tagline',{opacity:0,duration:.5},'-=.35')
+    .from('.h-meta',{opacity:0,y:8,duration:.5},'-=.3');
+
+  // Hero parallax
+  gsap.to('#heroBg',{yPercent:22,ease:'none',scrollTrigger:{trigger:'.hero',scrub:1.5}});
+
+  // STRONG letters on scroll
+  ScrollTrigger.create({trigger:'.strong-wrap',start:'top 80%',once:true,onEnter:()=>{
+    gsap.from('.strong-let',{opacity:0,y:36,stagger:.07,duration:.7,ease:'power3.out'});
+    gsap.from('.strong-sub',{opacity:0,duration:.6,delay:.55});
+  }});
+
+  // Scroll reveals
+  gsap.utils.toArray('.rv').forEach((el,i)=>{
+    gsap.fromTo(el,{opacity:0,y:42},{opacity:1,y:0,duration:.9,ease:'power3.out',
+      delay:(i%3)*.055,scrollTrigger:{trigger:el,start:'top 89%',once:true}});
+  });
+
+  // Nav scroll
+  ScrollTrigger.create({start:'top -80px',onUpdate:()=>{
+    const n=document.getElementById('nav');
+    if(window.scrollY>60){n.style.background='rgba(7,7,8,.93)';n.style.backdropFilter='blur(16px)';n.style.borderBottom='1px solid rgba(240,234,210,.06)'}
+    else{n.style.background='transparent';n.style.backdropFilter='none';n.style.borderBottom='none'}
+  }});
+} // end gsap check
+</script>
+</body>
+</html>

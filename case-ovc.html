@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OVC Project Roadmap — Laura Myers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#070708;--text:#F0EAD2;--accent:#CF5C36;--muted:#8A7F6E;--subtle:rgba(240,234,210,0.08);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Syne','Helvetica Neue',sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
+    .cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
+    .cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(240,234,210,0.35);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .4s cubic-bezier(.23,1,.32,1),height .4s,border-color .3s}
+    .cursor.hv{width:5px;height:5px}.cursor-ring.hv{width:56px;height:56px;border-color:var(--accent)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:26px 52px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border .4s}
+    .nav-logo{font-family:var(--font-b);font-weight:800;font-size:15px;letter-spacing:.25em;color:var(--text);text-decoration:none}
+    .nav-back{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s}
+    .nav-back::before{content:'←';font-size:14px}.nav-back:hover{color:var(--text)}
+
+    .cs-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 72px;position:relative;overflow:hidden}
+    .cs-hero-bg{position:absolute;inset:0;background-image:url('PR-hero.jpg'), linear-gradient(135deg, #1A0A28 0%, #4B1A6B 50%, #1A0A28 100%);background-size:cover;background-position:top center;filter:brightness(.22) saturate(.5)}
+    .cs-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,8,.98) 0%,rgba(7,7,8,.4) 65%,rgba(7,7,8,.1) 100%)}
+    .cs-hero-content{position:relative;z-index:2}
+    .cs-cat{font-size:11px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+    .cs-cat::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .cs-title{font-family:var(--font-d);font-weight:300;font-size:clamp(52px,8.5vw,120px);line-height:.9;color:var(--text);margin-bottom:32px}
+    .cs-title em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+    .cs-meta{display:flex;gap:52px;flex-wrap:wrap}
+    .cs-meta-item .lbl{font-size:9px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .cs-meta-item .val{font-size:14px;font-weight:500;color:var(--text)}
+
+    .cs-body{max-width:1300px;margin:0 auto;padding:0 52px}
+    section.cs-section{padding:96px 0;border-top:1px solid var(--subtle)}
+    .cs-2col{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+    .col-label{font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .col-label::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .cs-h2{font-family:var(--font-d);font-weight:300;font-size:clamp(40px,5.5vw,72px);line-height:.95;color:var(--text)}
+    .cs-p{font-size:16px;line-height:1.9;color:rgba(240,234,210,.65);margin-bottom:20px}
+    .cs-p strong{color:var(--text)}.cs-p:last-child{margin-bottom:0}
+    .role-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .role-tag{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(240,234,210,.15);padding:8px 18px}
+    .img-frame{overflow:hidden;background:#111}
+    .img-frame img{width:100%;display:block;transition:transform .9s cubic-bezier(.23,1,.32,1)}
+    .img-frame:hover img{transform:scale(1.03)}
+    .img-caption{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:12px;text-align:center}
+
+    /* BRAND COLOR SYSTEM */
+    .brand-colors{display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:80px;margin:28px 0}
+    .bc{flex:1}
+    .bc-label{font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:8px}
+
+    /* TYPOGRAPHY SHOWCASE */
+    .type-showcase{background:#111113;border:1px solid var(--subtle);padding:48px;margin:28px 0}
+    .type-line{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--subtle);padding:12px 0}
+    .type-line:first-child{padding-top:0}
+    .type-line:last-child{border-bottom:none;padding-bottom:0}
+    .type-size{font-size:9px;letter-spacing:.2em;color:var(--muted);min-width:60px}
+    .type-label{font-size:9px;letter-spacing:.15em;color:var(--accent);min-width:140px;text-transform:uppercase}
+
+    /* DELIVERABLE TIMELINE */
+    .timeline{position:relative;padding-left:28px;margin-top:40px}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),rgba(207,92,54,0))}
+    .tl-item{position:relative;padding:0 0 40px 32px}
+    .tl-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+    .tl-phase{font-size:9px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+    .tl-title{font-family:var(--font-d);font-size:22px;font-weight:400;color:var(--text);margin-bottom:6px}
+    .tl-desc{font-size:13px;line-height:1.7;color:rgba(240,234,210,.55)}
+
+    .callout{background:#111113;border-left:3px solid var(--accent);padding:32px 36px;margin:52px 0}
+    .callout-text{font-family:var(--font-d);font-size:clamp(22px,2.5vw,32px);font-weight:300;font-style:italic;line-height:1.4;color:var(--text)}
+
+    .next-project{padding:80px 52px;border-top:1px solid var(--subtle);display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+    .next-lbl{font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .next-title{font-family:var(--font-d);font-size:clamp(36px,4vw,56px);font-weight:300;color:var(--text)}
+    .next-btn{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text);text-decoration:none;border:1px solid rgba(240,234,210,.25);padding:18px 40px;white-space:nowrap;position:relative;overflow:hidden;transition:color .4s,border-color .4s}
+    .next-btn::before{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .5s cubic-bezier(.23,1,.32,1);z-index:0}
+    .next-btn:hover{color:#fff;border-color:var(--accent)}.next-btn:hover::before{transform:translateX(0)}
+    .next-btn span{position:relative;z-index:1}
+    .reveal{opacity:0;transform:translateY(40px)}
+
+    @media(max-width:900px){nav{padding:20px 24px}.cs-hero{padding:0 24px 52px}.cs-body{padding:0 24px}.cs-2col{grid-template-columns:1fr}.brand-colors{grid-template-columns:repeat(3,1fr);height:auto}.bc{height:40px}.next-project{padding:60px 24px;flex-direction:column;align-items:flex-start}}
+    .no-gsap .reveal{opacity:1!important;transform:none!important;}
+  </style>
+</head>
+<body class="no-gsap">
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav id="nav">
+    <a href="laura-myers-portfolio.html" class="nav-logo">LM</a>
+    <a href="laura-myers-portfolio.html#work" class="nav-back">All Work</a>
+  </nav>
+
+  <div class="cs-hero">
+    <div class="cs-hero-bg"></div>
+    <div class="cs-hero-overlay"></div>
+    <div class="cs-hero-content">
+      <div class="cs-cat">Brand Identity · Web Direction · Design System · Federal</div>
+      <h1 class="cs-title">OVC Project<br><em>Road</em>map</h1>
+      <div class="cs-meta">
+        <div class="cs-meta-item"><div class="lbl">Client</div><div class="val">OVC / Dept. of Justice</div></div>
+        <div class="cs-meta-item"><div class="lbl">Agency</div><div class="val">ICF</div></div>
+        <div class="cs-meta-item"><div class="lbl">Deliverables</div><div class="val">Brand Identity, Web, Design System</div></div>
+        <div class="cs-meta-item"><div class="lbl">Role</div><div class="val">Brand Design · Web Art Direction</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="cs-section">
+      <div class="cs-2col">
+        <div class="reveal">
+          <div class="col-label">Overview</div>
+          <h2 class="cs-h2">Brand identity,<br>built from zero.</h2>
+        </div>
+        <div>
+          <p class="cs-p reveal">Project Roadmap is the Office for Victims of Crime's training and technical assistance platform — supporting ECM grantees and human trafficking task forces across the country. When OVC HTC saw the design work done for their sibling program, they commissioned a <strong>full brand identity and web presence</strong> for Project Roadmap from the ground up.</p>
+          <p class="cs-p reveal">I started with the homepage — concepted, designed, and delivered — which then became the catalyst for the full site approval. From there, I built the complete design system: logo usage, color palette, typography, iconography, imagery treatment, and document templates. The result is a comprehensive brand identity that scales from web to print to federal compliance requirements.</p>
+          <div class="role-tags reveal">
+            <span class="role-tag">Logo & Identity</span>
+            <span class="role-tag">Color System</span>
+            <span class="role-tag">Typography Scale</span>
+            <span class="role-tag">Web Design Direction</span>
+            <span class="role-tag">508 Compliance</span>
+            <span class="role-tag">Template Design</span>
+            <span class="role-tag">Brand Guidelines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE -->
+    <section class="cs-section">
+      <div class="col-label reveal">01 — Website</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:14px">The page that<br>won the full contract.</h2>
+      <p class="cs-p reveal" style="max-width:700px;margin-bottom:52px">The homepage design was the proof-of-concept that unlocked the full engagement. I designed a site that communicated authority, accessibility, and mission — built around Project Roadmap's collaborative ethos while meeting the strict USWDS (U.S. Web Design System) federal standards.</p>
+
+      <div class="img-frame reveal">
+        <img src="PR-hero.jpg" alt="Project Roadmap website" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';">
+      </div>
+      <p class="img-caption">ProjectRoadmapTTA.com — live homepage design. <a href="https://www.projectroadmaptta.com/" target="_blank" style="color:var(--accent);text-decoration:none">Visit Site →</a></p>
+
+      <div class="callout reveal">
+        <p class="callout-text">"Be curious, unlearn, evolve." — The brand voice I helped give shape to, now live across a federal platform.</p>
+      </div>
+    </section>
+
+    <!-- BRAND SYSTEM -->
+    <section class="cs-section">
+      <div class="col-label reveal">02 — Brand Identity System</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:14px">A complete visual<br>language. From scratch.</h2>
+      <p class="cs-p reveal" style="max-width:700px;margin-bottom:44px">The brand guidelines I built cover every touchpoint a federal program needs — from USWDS-compliant iconography to image treatment specs, from logo exclusion zones to fully designed document templates. It's a system built for scale, handoff, and long-term consistency.</p>
+
+      <!-- Colors -->
+      <div class="reveal">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Primary Palette</div>
+        <div class="brand-colors">
+          <div class="bc" style="background:#16537F"></div>
+          <div class="bc" style="background:#ffffff;border:1px solid rgba(240,234,210,.1)"></div>
+          <div class="bc" style="background:#E2E5EA"></div>
+          <div class="bc" style="background:#000000"></div>
+          <div class="bc" style="background:#017C8A"></div>
+          <div class="bc" style="background:#333232"></div>
+        </div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;margin-top:28px">Accent Palette (508-Compliant)</div>
+        <div class="brand-colors">
+          <div class="bc" style="background:#002951"></div>
+          <div class="bc" style="background:#B98E2E"></div>
+          <div class="bc" style="background:#4C7C42"></div>
+          <div class="bc" style="background:#00AEEF"></div>
+          <div class="bc" style="background:#AD223C"></div>
+          <div class="bc" style="background:#F8C014"></div>
+        </div>
+        <p style="font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:10px">All colors 508-compliant when paired with black (#000000) or dark navy (#002951)</p>
+      </div>
+
+      <!-- Type -->
+      <div class="type-showcase reveal" style="margin-top:44px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Typography Scale — Open Sans</div>
+        <div class="type-line">
+          <span class="type-size">48pt</span>
+          <span class="type-label">Display</span>
+          <span style="font-family:var(--font-b);font-size:clamp(20px,3vw,36px);font-weight:700;color:var(--text)">DISPLAY: BOLD</span>
+        </div>
+        <div class="type-line">
+          <span class="type-size">42pt</span>
+          <span class="type-label">H1</span>
+          <span style="font-family:var(--font-b);font-size:clamp(18px,2.5vw,28px);font-weight:600;color:var(--text)">H1: SemiBold 42pt</span>
+        </div>
+        <div class="type-line">
+          <span class="type-size">32pt</span>
+          <span class="type-label">H2</span>
+          <span style="font-family:var(--font-b);font-size:clamp(16px,2vw,24px);font-weight:600;color:rgba(240,234,210,.8)">H2: SemiBold 32pt</span>
+        </div>
+        <div class="type-line">
+          <span class="type-size">26pt</span>
+          <span class="type-label">H3</span>
+          <span style="font-family:var(--font-b);font-size:clamp(14px,1.8vw,20px);font-weight:700;color:rgba(240,234,210,.7)">H3: Bold 26pt</span>
+        </div>
+        <div class="type-line">
+          <span class="type-size">16pt</span>
+          <span class="type-label">Body Web</span>
+          <span style="font-family:var(--font-b);font-size:14px;font-weight:400;color:rgba(240,234,210,.55)">H4 + Body Web: Regular 16pt — primary reading size for all web content</span>
+        </div>
+      </div>
+
+      <!-- Process / Deliverables -->
+      <div style="margin-top:64px" class="cs-2col">
+        <div class="reveal">
+          <div class="col-label" style="margin-bottom:0">Process</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-phase">Phase 1</div>
+            <div class="tl-title">Homepage Design</div>
+            <div class="tl-desc">Concepted and designed the homepage from scratch — establishing the visual direction that would inform the entire brand. Approval of this page triggered the full engagement.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-phase">Phase 2</div>
+            <div class="tl-title">Full Site Expansion</div>
+            <div class="tl-desc">Designed interior pages including About, Team, Resources, and Contact — building out the component library as each new page type was developed.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-phase">Phase 3</div>
+            <div class="tl-title">Brand Guidelines</div>
+            <div class="tl-desc">Built the complete brand documentation — logo usage, color system (with 508 tints), typography scale, USWDS iconography, imagery treatment guidelines, and document template examples.</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-phase">Phase 4</div>
+            <div class="tl-title">OVC HTC Extension</div>
+            <div class="tl-desc">The success of Project Roadmap led to a brand extension and additional educational video work for the sibling OVC HTC program — storyboards, animation direction, voiceover guidance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="next-project">
+    <div>
+      <div class="next-lbl">View Full Portfolio</div>
+      <div class="next-title">Back to<br>All Work</div>
+    </div>
+    <a href="laura-myers-portfolio.html#work" class="next-btn"><span>View All Projects →</span></a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    if(typeof gsap!=="undefined"){document.body.classList.remove("no-gsap");gsap.registerPlugin(ScrollTrigger);
+    const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(cur,{x:mx,y:my,duration:.08,ease:'none'})});
+    (function r(){rx+=(mx-rx)*.09;ry+=(my-ry)*.09;gsap.set(ring,{x:rx,y:ry});requestAnimationFrame(r)})();
+    document.querySelectorAll('a,.img-frame').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.classList.add('hv');ring.classList.add('hv')});el.addEventListener('mouseleave',()=>{cur.classList.remove('hv');ring.classList.remove('hv')})});
+    gsap.utils.toArray('.reveal').forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:.9,ease:'power3.out',delay:(i%3)*.06,scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+    ScrollTrigger.create({start:'top -80px',onUpdate:()=>{const n=document.getElementById('nav');if(window.scrollY>60){n.style.background='rgba(7,7,8,.92)';n.style.backdropFilter='blur(16px)';n.style.borderBottom='1px solid rgba(240,234,210,.06)'}else{n.style.background='transparent';n.style.backdropFilter='none';n.style.borderBottom='none'}}});
+  } // end gsap check
+  </script>
+</body>
+</html>

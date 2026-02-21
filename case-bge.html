@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGE Smart Energy — Laura Myers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#070708;--bg2:#0C0C0E;--text:#F0EAD2;--accent:#CF5C36;
+      --muted:#8A7F6E;--subtle:rgba(240,234,210,0.08);
+      --font-d:'Cormorant Garamond',Georgia,serif;
+      --font-b:'Syne','Helvetica Neue',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:0.03;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:220px 220px}
+
+    .cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
+    .cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(240,234,210,0.35);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .4s cubic-bezier(.23,1,.32,1),height .4s cubic-bezier(.23,1,.32,1),border-color .3s}
+    .cursor.hv{width:5px;height:5px;background:var(--text)}.cursor-ring.hv{width:56px;height:56px;border-color:var(--accent)}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:26px 52px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border .4s}
+    .nav-logo{font-family:var(--font-b);font-weight:800;font-size:15px;letter-spacing:.25em;color:var(--text);text-decoration:none}
+    .nav-back{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s}
+    .nav-back::before{content:'←';font-size:14px}
+    .nav-back:hover{color:var(--text)}
+
+    /* HERO */
+    .cs-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 72px;position:relative;overflow:hidden}
+    .cs-hero-bg{position:absolute;inset:0;background-image:url('Homepage_-_V5_-_Active_-_LR.jpg'), linear-gradient(135deg, #0A1628 0%, #1B3A6B 50%, #0A1628 100%);background-size:cover;background-position:top center;filter:brightness(.28) saturate(.7)}
+    .cs-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,8,.98) 0%,rgba(7,7,8,.5) 60%,rgba(7,7,8,.15) 100%)}
+    .cs-hero-content{position:relative;z-index:2}
+    .cs-award{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:8px 16px;margin-bottom:28px}
+    .cs-cat{font-size:11px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+    .cs-cat::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .cs-title{font-family:var(--font-d);font-weight:300;font-size:clamp(64px,11vw,150px);line-height:.9;color:var(--text);margin-bottom:32px}
+    .cs-title em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+    .cs-meta{display:flex;gap:52px;flex-wrap:wrap}
+    .cs-meta-item .lbl{font-size:9px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .cs-meta-item .val{font-size:14px;font-weight:500;color:var(--text)}
+
+    /* BODY */
+    .cs-body{max-width:1300px;margin:0 auto;padding:0 52px}
+
+    section.cs-section{padding:96px 0;border-top:1px solid var(--subtle)}
+    .cs-2col{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+    .cs-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .col-label{font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .col-label::before{content:'';width:28px;height:1px;background:var(--accent)}
+    .cs-h2{font-family:var(--font-d);font-weight:300;font-size:clamp(42px,5.5vw,72px);line-height:.95;color:var(--text)}
+    .cs-p{font-size:16px;line-height:1.9;color:rgba(240,234,210,.65);margin-bottom:20px}
+    .cs-p strong{color:var(--text)}
+    .cs-p:last-child{margin-bottom:0}
+
+    /* ROLE PILLS */
+    .role-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .role-tag{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(240,234,210,.15);padding:8px 18px}
+
+    /* IMAGES */
+    .img-full{width:100%;display:block;object-fit:cover}
+    .img-frame{overflow:hidden;background:#111}
+    .img-frame img{width:100%;display:block;transition:transform .9s cubic-bezier(.23,1,.32,1)}
+    .img-frame:hover img{transform:scale(1.03)}
+    .img-caption{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:12px;text-align:center}
+    .img-tall{height:520px;object-fit:cover;object-position:top}
+
+    /* MAGAZINE GRID */
+    .mag-grid{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+    .mag-grid-right{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+    .mag-thumb{overflow:hidden;background:#111}
+    .mag-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.23,1,.32,1)}
+    .mag-thumb:hover img{transform:scale(1.04)}
+    .mag-main{height:460px}
+    .mag-sm{height:223px}
+
+    /* EMAIL SHOWCASE */
+    .email-scroll{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+    .email-card{background:#111113;border:1px solid var(--subtle);padding:14px;flex-shrink:0}
+    .email-card-img{width:100%;height:280px;background:#1a1a1f;overflow:hidden;margin-bottom:14px}
+    .email-card-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .email-num{font-size:9px;font-weight:700;letter-spacing:.3em;color:var(--accent);margin-bottom:6px}
+    .email-subj{font-size:12px;font-weight:600;color:var(--text);line-height:1.4}
+
+    /* STATS */
+    .stat-band{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--subtle);margin-top:52px}
+    .stat-box{padding:42px 36px;border-right:1px solid var(--subtle)}
+    .stat-box:last-child{border-right:none}
+    .stat-num{font-family:var(--font-d);font-size:72px;font-weight:300;line-height:1;color:var(--text);margin-bottom:8px}
+    .stat-lbl{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+
+    /* NEXT */
+    .next-project{padding:80px 52px;border-top:1px solid var(--subtle);display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+    .next-lbl{font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .next-title{font-family:var(--font-d);font-size:clamp(36px,4vw,56px);font-weight:300;color:var(--text)}
+    .next-btn{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text);text-decoration:none;border:1px solid rgba(240,234,210,.25);padding:18px 40px;white-space:nowrap;position:relative;overflow:hidden;transition:color .4s,border-color .4s}
+    .next-btn::before{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .5s cubic-bezier(.23,1,.32,1);z-index:0}
+    .next-btn:hover{color:#fff;border-color:var(--accent)}
+    .next-btn:hover::before{transform:translateX(0)}
+    .next-btn span{position:relative;z-index:1}
+
+    .reveal{opacity:0;transform:translateY(40px)}
+
+    @media(max-width:900px){
+      nav{padding:20px 24px}
+      .cs-hero{padding:0 24px 52px}
+      .cs-body{padding:0 24px}
+      .cs-2col{grid-template-columns:1fr}
+      .cs-3col{grid-template-columns:1fr}
+      .stat-band{grid-template-columns:1fr}
+      .stat-box{border-right:none;border-bottom:1px solid var(--subtle)}
+      .mag-grid{grid-template-columns:1fr}
+      .email-scroll{grid-template-columns:repeat(2,1fr)}
+      .next-project{padding:60px 24px;flex-direction:column;align-items:flex-start}
+    }
+    .no-gsap .reveal{opacity:1!important;transform:none!important;}
+  </style>
+</head>
+<body class="no-gsap">
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="nav">
+    <a href="laura-myers-portfolio.html" class="nav-logo">LM</a>
+    <a href="laura-myers-portfolio.html#work" class="nav-back">All Work</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="cs-hero">
+    <div class="cs-hero-bg"></div>
+    <div class="cs-hero-overlay"></div>
+    <div class="cs-hero-content">
+      <div class="cs-award">✦ Award Submitted — Industry Recognition</div>
+      <div class="cs-cat">Digital Rebrand · Email Campaign · Social Direction · Editorial</div>
+      <h1 class="cs-title">BGE<br><em>Smart</em><br>Energy</h1>
+      <div class="cs-meta">
+        <div class="cs-meta-item"><div class="lbl">Client</div><div class="val">Baltimore Gas & Electric / Exelon</div></div>
+        <div class="cs-meta-item"><div class="lbl">Agency</div><div class="val">ICF</div></div>
+        <div class="cs-meta-item"><div class="lbl">Years</div><div class="val">2023 – Present</div></div>
+        <div class="cs-meta-item"><div class="lbl">Role</div><div class="val">Sr. Web Designer / AD</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <!-- OVERVIEW -->
+    <section class="cs-section">
+      <div class="cs-2col">
+        <div class="reveal">
+          <div class="col-label">Overview</div>
+          <h2 class="cs-h2">A utility brand, reimagined from the outside in.</h2>
+        </div>
+        <div>
+          <p class="cs-p reveal">BGE — Baltimore Gas & Electric, an Exelon company — needed its digital ecosystem to work as a unified whole. <strong>BGESmartEnergy.com was visually disconnected from BGE.com</strong>, creating friction for customers who moved between the two. The challenge: harmonize the sites cohesively without disrupting existing user journeys, then absorb an additional platform (BGE Savings from Honeywell) into the family.</p>
+          <p class="cs-p reveal">Beyond the rebrand, I lead ongoing creative direction for BGE's organic social media — 8 original posts per month across Facebook and Instagram — as well as a multi-touchpoint email drip campaign and the brand's quarterly digital lifestyle magazine, <em>The Efficient Home</em>.</p>
+          <div class="role-tags reveal">
+            <span class="role-tag">Digital Rebrand Direction</span>
+            <span class="role-tag">Organic Social Direction</span>
+            <span class="role-tag">Email Campaign</span>
+            <span class="role-tag">UX Strategy</span>
+            <span class="role-tag">Motion Direction</span>
+            <span class="role-tag">Editorial Direction</span>
+            <span class="role-tag">QA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE -->
+    <section class="cs-section">
+      <div class="col-label reveal">01 — Website Rebrand</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:52px">Cohesion across<br>a fragmented ecosystem.</h2>
+      <div class="img-frame reveal" style="margin-bottom:14px">
+        <img src="Homepage_-_V5_-_Active_-_LR.jpg" alt="BGE Smart Energy Homepage Redesign" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';" class="img-full" style="max-height:640px;object-fit:cover;object-position:top">
+      </div>
+      <p class="img-caption">BGESmartEnergy.com — Homepage V5, the approved direction that unified the brand ecosystem</p>
+
+      <div style="margin-top:52px" class="cs-2col">
+        <div class="reveal">
+          <p class="cs-p"><strong>The brief was deceptively complex.</strong> BGESmartEnergy.com needed to adopt BGE.com's brand language — color system, type hierarchy, component library — while maintaining its distinct utility and energy-efficiency focus.</p>
+        </div>
+        <div>
+          <p class="cs-p reveal">I worked directly with development and account teams over several months to translate the brand governance into every page layer: navigation, hero structures, card systems, module patterns, CTAs. A second phase absorbed BGESavings.com from Honeywell, requiring additional UX mapping and content architecture to integrate seamlessly.</p>
+          <p class="cs-p reveal">The result is a site that moves customers naturally across the BGE digital family — reducing bounce, increasing program signups, and building the brand's authority as a trusted energy partner.</p>
+        </div>
+      </div>
+
+      <div class="cs-3col" style="margin-top:52px">
+        <div class="img-frame reveal">
+          <img src="Level_3_Customer_Case_Studies_-_V1.jpg" alt="BGE Customer Case Studies page" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';" class="img-full img-tall">
+        </div>
+        <div class="img-frame reveal">
+          <img src="Level_3_Testimonials.jpg" alt="BGE Testimonials desktop" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';" class="img-full img-tall">
+        </div>
+        <div class="img-frame reveal">
+          <img src="Level_3_Testimonials_-_Mobile.jpg" alt="BGE Mobile views" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';" class="img-full img-tall">
+        </div>
+      </div>
+      <p class="img-caption" style="margin-top:14px">Customer Case Studies, Testimonials (desktop + mobile) — interior pages from the site system</p>
+    </section>
+
+    <!-- EMAIL CAMPAIGN -->
+    <section class="cs-section">
+      <div class="col-label reveal">02 — Email Drip Campaign</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:14px">5 emails. One persuasive journey.</h2>
+      <p class="cs-p reveal" style="max-width:700px;margin-bottom:52px">The SESP Drip Campaign is a 5-email behavioral trigger series that meets customers where they are — whether they're interested in appliance rebates, HVAC savings, home assessments, smart thermostats, or recycling incentives. Each email has a distinct headline concept, photography direction, and CTA architecture, but maintains a tight visual family.</p>
+
+      <div class="email-scroll reveal">
+        <div class="email-card">
+          <div class="email-card-img"><div style="background:linear-gradient(160deg,#1a1f4a,#0d2b6e);height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="color:#fff;font-family:var(--font-d);font-size:26px;font-weight:300;line-height:1.2;font-style:italic">"5 moves<br>for max<br>comfort."</div>
+          </div></div>
+          <div class="email-num">Email 01</div>
+          <div class="email-subj">Your energy-efficient check-in is here</div>
+        </div>
+        <div class="email-card">
+          <div class="email-card-img"><div style="background:linear-gradient(160deg,#0d2b6e,#1a4a8a);height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="color:#fff;font-family:var(--font-d);font-size:26px;font-weight:300;line-height:1.2;font-style:italic">"Bye-bye,<br>old fridge.<br>Hello, $50."</div>
+          </div></div>
+          <div class="email-num">Email 02</div>
+          <div class="email-subj">What's your old fridge worth?</div>
+        </div>
+        <div class="email-card">
+          <div class="email-card-img"><div style="background:linear-gradient(160deg,#0d2b6e,#2a1a5e);height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="color:#fff;font-family:var(--font-d);font-size:26px;font-weight:300;line-height:1.2;font-style:italic">"Rebates?<br><em style='font-style:normal;font-weight:600'>Yes<br>please.</em>"</div>
+          </div></div>
+          <div class="email-num">Email 03</div>
+          <div class="email-subj">Replacing an appliance? We have perks.</div>
+        </div>
+        <div class="email-card">
+          <div class="email-card-img"><div style="background:linear-gradient(160deg,#1a2a1a,#0d4a2e);height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="color:#fff;font-family:var(--font-d);font-size:24px;font-weight:300;line-height:1.2;font-style:italic">"Efficient?<br><em style='font-style:normal;font-weight:600'>Absolutely.</em>"</div>
+          </div></div>
+          <div class="email-num">Email 04</div>
+          <div class="email-subj">HVAC Tune-up: #1 way to protect your home</div>
+        </div>
+        <div class="email-card">
+          <div class="email-card-img"><div style="background:linear-gradient(160deg,#2a1a0a,#4a2e0d);height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="color:#fff;font-family:var(--font-d);font-size:24px;font-weight:300;line-height:1.2;font-style:italic">"Master<br>the art of<br><em style='font-style:normal;font-weight:600'>doing<br>nothing</em>"</div>
+          </div></div>
+          <div class="email-num">Email 05</div>
+          <div class="email-subj">How does an automatic $10/mo sound?</div>
+        </div>
+      </div>
+      <p class="img-caption" style="margin-top:20px">5-email SESP behavioral drip series — subject line strategy, headline concepting, visual direction, layout</p>
+
+      <div class="cs-2col" style="margin-top:64px">
+        <div class="reveal">
+          <p class="cs-p"><strong>Each email is its own creative concept</strong> — not a template with swapped text. The headline voice shifts from conversational to aspirational to humorous, meeting each customer's stated interest while reinforcing the BGE brand character.</p>
+        </div>
+        <div class="reveal">
+          <p class="cs-p">Every email in the series includes a paired landing page (designed in tandem) and a follow-up "nurture" email that deepens the value proposition. I was responsible for the full visual language, copy direction, image selection, and layout — working with the account and development teams through implementation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAGAZINE -->
+    <section class="cs-section">
+      <div class="col-label reveal">03 — The Efficient Home Magazine</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:14px">A digital magazine<br>in a utility's name.</h2>
+      <p class="cs-p reveal" style="max-width:700px;margin-bottom:52px"><em>The Efficient Home</em> is BGE's branded quarterly digital magazine — a content marketing vehicle that builds affinity and trust by delivering lifestyle content (recipes, home tips, smart tools, energy stories) rather than product messaging. I contributed to Issue 4's visual direction, editorial layout, and ad creative within the publication.</p>
+
+      <div class="mag-grid reveal">
+        <div class="mag-thumb mag-main">
+          <img src="https://bge.theefficienthome.com/issue4/images/homepage/Cover_1600x900.webp" alt="The Efficient Home Issue 4 Cover" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';">
+        </div>
+        <div class="mag-grid-right">
+          <div class="mag-thumb mag-sm">
+            <img src="https://bge.theefficienthome.com/issue4/images/feature/--thumb-feature-lg.webp" alt="Feature article thumbnail" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';">
+          </div>
+          <div class="mag-thumb mag-sm">
+            <img src="https://bge.theefficienthome.com/issue4/images/thattimeofyear/--thumb-that-time-of-year.webp" alt="That Time of Year article" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#111 0%,#222 100%)';">
+          </div>
+        </div>
+      </div>
+      <p class="img-caption" style="margin-top:14px">The Efficient Home, Issue 4 — Cover, Feature story "Every Neighbor Has a Story", seasonal content section</p>
+
+      <div style="margin-top:32px" class="reveal">
+        <a href="https://bge.theefficienthome.com/issue4/index.html" target="_blank" style="font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:10px">View Live Magazine <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="cs-section">
+      <div class="col-label reveal">04 — Organic Social Media</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:14px">12 months of<br>scroll-stopping content.</h2>
+      <p class="cs-p reveal" style="max-width:700px;margin-bottom:52px">Every month, BGE publishes 8 original organic social posts across Facebook and Instagram. I work with a small creative team to elevate these using motion graphics, video, and interactive formats — always pushing for content that drives measurable engagement rather than passive impressions. The December campaign (submitted for industry awards) featured custom animation, polls, and interactive stories designed specifically to stop the scroll during a high-noise seasonal period.</p>
+
+      <div class="cs-2col">
+        <div class="reveal">
+          <div style="background:#111113;border:1px solid var(--subtle);padding:40px">
+            <div style="font-family:var(--font-d);font-size:48px;font-weight:300;line-height:1;color:var(--text);margin-bottom:8px">YoY</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)">Positive engagement momentum, year over year</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div style="background:#111113;border:1px solid var(--subtle);padding:40px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px">December Campaign — Award Submitted</div>
+            <p class="cs-p" style="margin-bottom:0">Custom animations, interactive polls, video stories — a fully concepted campaign within a campaign, developed specifically for December engagement. Submitted to industry recognition program.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px" class="reveal">
+        <a href="https://vimeopro.com/user88986286/bge-organic-social-series-1/video/1038754238" target="_blank" style="font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:10px">View Award Submission on Vimeo <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- OUTCOME -->
+    <section class="cs-section">
+      <div class="col-label reveal">Outcome</div>
+      <h2 class="cs-h2 reveal" style="margin-bottom:52px">The work performs.</h2>
+      <div class="stat-band reveal">
+        <div class="stat-box">
+          <div class="stat-num">96+</div>
+          <div class="stat-lbl">Monthly social assets directed (YoY)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Platforms unified under one brand</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-lbl">Email series with paired landing pages</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /cs-body -->
+
+  <!-- NEXT -->
+  <div class="next-project">
+    <div>
+      <div class="next-lbl">Next Project</div>
+      <div class="next-title">Dept. of State<br>myData</div>
+    </div>
+    <a href="case-dos.html" class="next-btn"><span>View Case Study →</span></a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    if(typeof gsap!=="undefined"){document.body.classList.remove("no-gsap");gsap.registerPlugin(ScrollTrigger);
+    const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(cur,{x:mx,y:my,duration:.08,ease:'none'})});
+    (function r(){rx+=(mx-rx)*.09;ry+=(my-ry)*.09;gsap.set(ring,{x:rx,y:ry});requestAnimationFrame(r)})();
+    document.querySelectorAll('a,.img-frame,.mag-thumb').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.classList.add('hv');ring.classList.add('hv')});
+      el.addEventListener('mouseleave',()=>{cur.classList.remove('hv');ring.classList.remove('hv')});
+    });
+    gsap.utils.toArray('.reveal').forEach((el,i)=>{
+      gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:.9,ease:'power3.out',delay:(i%3)*.06,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+    ScrollTrigger.create({start:'top -80px',onUpdate:()=>{const n=document.getElementById('nav');if(window.scrollY>60){n.style.background='rgba(7,7,8,.92)';n.style.backdropFilter='blur(16px)';n.style.borderBottom='1px solid rgba(240,234,210,.06)'}else{n.style.background='transparent';n.style.backdropFilter='none';n.style.borderBottom='none'}}});
+  } // end gsap check
+  </script>
+</body>
+</html>
